@@ -29,6 +29,14 @@ export class CartPage extends BasePage {
     return this.rowFor(productId).locator('.cart_quantity button');
   }
 
+  priceFor(productId: number): Locator {
+    return this.rowFor(productId).locator('.cart_price p');
+  }
+
+  totalFor(productId: number): Locator {
+    return this.rowFor(productId).locator('.cart_total_price');
+  }
+
   async removeItem(productId: number): Promise<void> {
     await this.rowFor(productId).locator('.cart_quantity_delete').click();
   }
