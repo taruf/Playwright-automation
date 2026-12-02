@@ -35,6 +35,26 @@ test.describe('hybrid: API change, UI reflects it', () => {
     expect(deleted.responseCode).toBe(200);
   });
 
+  test('a name updated via the API is the name shown once logged in', async ({
+    apiClient,
+    signupLoginPage,
+    homePage,
+  }) => {
+    const user = createTestUser('hybrid-rename');
+    expect((await apiClient.createAccount(user)).responseCode).toBe(201);
+
+    const renamed = { ...user, name: `${user.name}-renamed` };
+    expect((await apiClient.updateAccount(renamed)).responseCode).toBe(200);
+
+    await signupLoginPage.goto();
+    await signupLoginPage.login(user.email, user.password);
+
+    await expect(homePage.loggedInAs).toContainText(renamed.name);
+
+    const deleted = await apiClient.deleteAccount(user.email, user.password);
+    expect(deleted.responseCode).toBe(200);
+  });
+
   test('a category listing shows the products the API files under that category', async ({
     page,
     apiClient,
